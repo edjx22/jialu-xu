@@ -1,8 +1,11 @@
 # Jialu Xu
 
 Personal research and projects website. The public site contains the current
-About page, three selected publications, HornSuite, Coécho, The Pack, and the
+About page, three selected publications, HornSuite, Cosone, The Pack, and the
 University of Waterloo Audio Technology Club.
+
+The LABO Acoustics showcase links to [labo-acoustics.com](https://labo-acoustics.com/)
+and includes the Cosone demo with its supplied poster and English captions.
 
 ## Local development
 

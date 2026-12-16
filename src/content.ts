@@ -40,11 +40,13 @@ export const simulations = [
   { id: 'HornLimit', tagline: 'Thermal & Nonlinear Limits', description: 'Evaluate thermal compression, nonlinear behavior, and operating limits under defined drive conditions.', alt: 'HornLimit interface showing coil and motor temperature during heating and cooling' },
 ].map(project => ({ ...project, title: project.id, image: `assets/horn/${project.id}.png`, icon: `assets/horn/${project.id}-icon.png` }));
 
-export const coecho = {
-  name: 'Coécho', organization: 'LABO Acoustics',
-  description: 'An AI-native platform on macOS for audio and acoustic measurement — distortion, noise, frequency response, and latency — with real-time analysis and an auditable record behind every result.',
-  support: 'Supported by AC, Waterloo and ventureLAB, Toronto.',
-  image: 'assets/coecho.png',
+export const cosone = {
+  name: 'Cosone', organization: 'LABO Acoustics',
+  website: 'https://labo-acoustics.com/',
+  description: 'An app for acoustics engineering and sound design. Connect the AI agent you already use to run acoustic simulations, explore design changes, and compare results.',
+  logo: 'assets/cosone-logo.png',
+  video: 'assets/cosone-demo.mp4', poster: 'assets/cosone-demo-poster.jpg',
+  captions: 'assets/cosone-demo.en.vtt',
 };
 
 export const canis = {

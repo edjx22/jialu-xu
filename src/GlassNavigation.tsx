@@ -122,13 +122,24 @@ export default function GlassNavigation({ page }: { page: 'home' | 'projects' })
           onclone: async doc => {
             const cloned = doc.getElementById('main');
             if (cloned) { cloned.style.animation = 'none'; cloned.style.transform = 'none'; cloned.style.opacity = '1'; }
+            // Sample video posters in the cached glass background without
+            // loading the full demo or losing the unloaded player's layout.
+            doc.querySelectorAll<HTMLVideoElement>('video[poster]').forEach(video => {
+              const poster = doc.createElement('img');
+              poster.src = video.poster;
+              poster.className = video.className;
+              poster.width = video.width;
+              poster.height = video.height;
+              poster.alt = '';
+              video.replaceWith(poster);
+            });
             const images = [...doc.querySelectorAll('img')];
             images.forEach(img => { img.loading = 'eager'; });
             // Below-fold lazy images must establish their intrinsic height before
             // html2canvas measures the grid; otherwise its cached rows drift.
             await Promise.all(images.map(img => img.decode().catch(() => undefined)));
             if (disposed) return;
-            const selectors = '.simulation-media, .simulation-title, .coecho-copy, .publication-copy';
+            const selectors = '.simulation-media, .simulation-title, .labo-copy, .publication-copy';
             const originals = [...main.querySelectorAll<HTMLElement>(selectors)];
             const clones = [...doc.querySelectorAll<HTMLElement>(`#main ${selectors.split(', ').join(', #main ')}`)];
             const errors = originals.map((el, index) => {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import GlassNavigation from './GlassNavigation';
-import { audioClub, canis, coecho, education, ongoingResearch, profile, publications, simulations } from './content';
+import { audioClub, canis, cosone, education, ongoingResearch, profile, publications, simulations } from './content';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 function Authors({ text }: { text: string }) {
@@ -77,9 +77,15 @@ function Projects() {
         <div className="simulation-caption"><div className="simulation-title"><img src={asset(project.icon)} alt="" loading="lazy" /><div><h3>{project.title}</h3><p className="simulation-tagline">{project.tagline}</p></div></div><p>{project.description}</p></div>
       </article>)}</div>
     </section>
-    <section className="coecho-section" aria-labelledby="coecho-title">
-      <div className="coecho-copy"><a className="coecho-organization" href="https://labo-acoustics.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Visit LABO Acoustics website"><span>{coecho.organization}</span><span className="organization-arrow" aria-hidden="true">↗</span></a><div className="coecho-title"><img className="coecho-logo" src={asset('assets/coecho-logo.png')} alt="" width="64" height="64" loading="lazy" /><h2 id="coecho-title">{coecho.name}</h2></div><p className="coecho-description">{coecho.description}</p><p className="coecho-support">{coecho.support}</p></div>
-      <div className="coecho-product media-glass"><div className="coecho-image-crop"><img src={asset(coecho.image)} alt="Coécho measurement interface with THD+N, spectrum analysis, and measurement evidence" loading="lazy" /></div></div>
+    <section className="labo-section" aria-labelledby="cosone-title">
+      <div className="labo-copy"><a className="labo-organization" href={cosone.website} target="_blank" rel="noopener noreferrer" aria-label="Visit LABO Acoustics website">{cosone.organization}</a><div className="labo-title"><img className="labo-logo" src={asset(cosone.logo)} alt="" width="64" height="64" loading="lazy" /><h2 id="cosone-title">{cosone.name}</h2></div><p className="labo-description">{cosone.description}</p></div>
+      <div className="labo-product media-glass">
+        <video className="labo-demo" controls playsInline preload="none" poster={asset(cosone.poster)} width="1920" height="1080" aria-label="Cosone demo: AI-assisted acoustic simulation and auditorium design">
+          <source src={asset(cosone.video)} type="video/mp4" />
+          <track kind="captions" src={asset(cosone.captions)} srcLang="en" label="English" default />
+          Your browser does not support embedded video. <a href={asset(cosone.video)}>Watch the Cosone demo</a>.
+        </video>
+      </div>
     </section>
     <section className="canis-section" aria-labelledby="canis-title">
       <div className="canis-copy"><p className="eyebrow">{canis.organization}</p><div className="canis-title"><img className="canis-logo" src={asset(canis.logo)} alt="" width="64" height="64" loading="lazy" /><h2 id="canis-title">{canis.name}</h2></div><p className="canis-description">{canis.description}</p></div>
