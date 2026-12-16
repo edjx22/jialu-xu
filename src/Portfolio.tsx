@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import GlassNavigation from './GlassNavigation';
-import { audioClub, canis, cosone, education, ongoingResearch, profile, publications, simulations } from './content';
+import SimulationShowcase from './SimulationShowcase';
+import { audioClub, canis, cosone, education, ongoingResearch, profile, publications } from './content';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 function Authors({ text }: { text: string }) {
@@ -65,18 +66,7 @@ function Homepage() {
 function Projects() {
   return <div className="projects section-width">
     <header className="projects-heading"><h1>Projects</h1></header>
-    <section className="simulation-section" aria-labelledby="simulation-title">
-      <div className="section-heading"><h2 id="simulation-title">Simulation</h2><span className="section-count">05 projects</span></div>
-      <p className="suite-introduction">HornSuite — shape the wave, define the coverage. Five tools for horn and compression-driver engineering.</p>
-      <div className="simulation-grid">{simulations.map(project => <article className="simulation-card" key={project.id}>
-        <div className="simulation-media simulation-glass-window"><div className={`simulation-shot simulation-shot--${project.id}`}>
-          <img src={asset(project.image)} alt={project.alt} loading="lazy" />
-          <span className="simulation-window-controls" aria-hidden="true"><i /><i /><i /></span>
-          <span className="simulation-cursor-repair" aria-hidden="true">{project.id === 'HornPhase' ? 'Flow magnitude' : project.id === 'HornDrive' ? 'Deep dome modes' : project.id === 'HornLimit' ? 'Thermal state' : ''}</span>
-        </div></div>
-        <div className="simulation-caption"><div className="simulation-title"><img src={asset(project.icon)} alt="" loading="lazy" /><div><h3>{project.title}</h3><p className="simulation-tagline">{project.tagline}</p></div></div><p>{project.description}</p></div>
-      </article>)}</div>
-    </section>
+    <SimulationShowcase />
     <section className="labo-section" aria-labelledby="cosone-title">
       <div className="labo-copy"><a className="labo-organization" href={cosone.website} target="_blank" rel="noopener noreferrer" aria-label="Visit LABO Acoustics website">{cosone.organization}</a><div className="labo-title"><img className="labo-logo" src={asset(cosone.logo)} alt="" width="64" height="64" loading="lazy" /><h2 id="cosone-title">{cosone.name}</h2></div><p className="labo-description">{cosone.description}</p></div>
       <div className="labo-product media-glass">

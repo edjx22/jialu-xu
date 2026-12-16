@@ -139,7 +139,7 @@ export default function GlassNavigation({ page }: { page: 'home' | 'projects' })
             // html2canvas measures the grid; otherwise its cached rows drift.
             await Promise.all(images.map(img => img.decode().catch(() => undefined)));
             if (disposed) return;
-            const selectors = '.simulation-media, .simulation-title, .labo-copy, .publication-copy';
+            const selectors = '.simulation-media, .simulation-detail-caption, .labo-copy, .publication-copy';
             const originals = [...main.querySelectorAll<HTMLElement>(selectors)];
             const clones = [...doc.querySelectorAll<HTMLElement>(`#main ${selectors.split(', ').join(', #main ')}`)];
             const errors = originals.map((el, index) => {

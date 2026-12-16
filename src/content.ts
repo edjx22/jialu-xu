@@ -32,13 +32,27 @@ export const ongoingResearch = [
 ];
 
 // Names and descriptions from the owner's HornSuite asset bundle (2026-10-08).
-export const simulations = [
+const hornProjects = [
   { id: 'HornForm', tagline: 'Horn & Waveguide Design', description: 'Design horn and waveguide geometry, explore acoustic loading and coverage, and export shapes for prototyping.', alt: 'HornForm interface showing horn geometry and acoustic response' },
   { id: 'HornPhase', tagline: 'Phase Plug & Compression Chamber', description: 'Analyze compression chambers and phase-plug channels to understand resonances and the amplitude and phase at the exit.', alt: 'HornPhase interface showing phase-plug channel response' },
   { id: 'HornDrive', tagline: 'Compression Driver Mechanics', description: 'Explore compression-driver diaphragms, suspensions, and voice-coil mechanics through modes, motion, and coupled response.', alt: 'HornDrive interface showing diaphragm mode analysis' },
   { id: 'HornResponse', tagline: 'System Matching & Coverage', description: 'Combine driver and horn models to compare system response, directivity, and equalization.', alt: 'HornResponse interface showing simulated system frequency response' },
   { id: 'HornLimit', tagline: 'Thermal & Nonlinear Limits', description: 'Evaluate thermal compression, nonlinear behavior, and operating limits under defined drive conditions.', alt: 'HornLimit interface showing coil and motor temperature during heating and cooling' },
 ].map(project => ({ ...project, title: project.id, image: `assets/horn/${project.id}.png`, icon: `assets/horn/${project.id}-icon.png` }));
+
+const micProjects = [
+  { id: 'MicSystem', tagline: 'Complete Microphone Modeling', description: 'Connect diaphragm, cavity, transducer, and front-end models to explore sensitivity, frequency response, noise, headroom, and nonlinear distortion.', alt: 'MicSystem English interface showing coupled microphone response analysis' },
+  { id: 'MicPattern', tagline: 'Polar Patterns & Array Design', description: 'Explore pickup patterns, proximity effects, and multi-capsule weighting and delays. Compare directional response across frequency and angle.', alt: 'MicPattern English interface showing a microphone polar response' },
+  { id: 'MicAcoustics', tagline: 'Cavities & Acoustic Networks', description: 'Model coupled cavities, ports, and acoustic paths. Examine pressure transfer, impedance, thermoviscous losses, and branch noise.', alt: 'MicAcoustics English interface showing cavity pressure transfer' },
+  { id: 'MicMembrane', tagline: 'Diaphragm Mechanics', description: 'Study tensioned membranes and bending plates through vibration modes, static deflection, boundary conditions, and electrostatic preload.', alt: 'MicMembrane English interface showing diaphragm deflection and mode analysis' },
+  { id: 'MicTransducer', tagline: 'Electroacoustic Conversion', description: 'Explore moving-coil and condenser transducers, including bias equilibrium, pull-in, and axisymmetric electric and magnetic fields.', alt: 'MicTransducer English interface showing condenser displacement versus bias voltage' },
+].map(project => ({ ...project, title: project.id, image: `assets/mic/${project.id}.jpg`, icon: `assets/mic/${project.id}-icon.png` }));
+
+export type SimulationProject = (typeof hornProjects)[number];
+export const simulationSuites = [
+  { id: 'horn', name: 'HornSuite', label: 'Horns & compression drivers', description: 'From waveguide geometry and phase-plug channels to system coverage and operating limits.', projects: hornProjects },
+  { id: 'mic', name: 'MicSuite', label: 'Microphones & transducers', description: 'From diaphragm mechanics and acoustic cavities to pickup patterns and complete microphone systems.', projects: micProjects },
+] as const;
 
 export const cosone = {
   name: 'Cosone', organization: 'LABO Acoustics',
