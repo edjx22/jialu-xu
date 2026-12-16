@@ -1,5 +1,5 @@
 /* Page chrome only. Instrument panels keep their original styles. */
-html { background: #faf8f4; color-scheme: light; }
+:root { background: #faf8f4; color-scheme: light; }
 body { background: #faf8f4; }
 #plug, #dev, #sheet, #tty { color-scheme: dark; }
 .fun-return { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1180px; margin: 0 auto; padding: 24px max(4vw, 16px) 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; color: #716b62; }
