@@ -68,7 +68,7 @@ function Projects() {
     <header className="projects-heading"><h1>Projects</h1></header>
     <SimulationShowcase />
     <section className="labo-section" aria-labelledby="cosone-title">
-      <div className="labo-copy"><a className="labo-organization" href={cosone.website} target="_blank" rel="noopener noreferrer" aria-label="Visit LABO Acoustics website">{cosone.organization}</a><div className="labo-title"><img className="labo-logo" src={asset(cosone.logo)} alt="" width="64" height="64" loading="lazy" /><h2 id="cosone-title">{cosone.name}</h2></div><p className="labo-description">{cosone.description}</p><div className="paper-links"><a className="paper-link" href={cosone.website} target="_blank" rel="noopener noreferrer">Visit LABO Acoustics</a></div></div>
+      <div className="labo-copy"><a className="labo-organization" href={cosone.website} target="_blank" rel="noopener noreferrer" aria-label="Visit LABO Acoustics website">{cosone.organization}</a><div className="labo-title"><img className="labo-logo" src={asset(cosone.logo)} alt="" width="64" height="64" loading="lazy" /><h2 id="cosone-title">{cosone.name}</h2></div><p className="labo-description">{cosone.description}</p><div className="paper-links"><a className="paper-link" href={cosone.website} target="_blank" rel="noopener noreferrer">Visit website<span aria-hidden="true">↗</span></a></div></div>
       <div className="labo-product media-glass">
         <video className="labo-demo" controls playsInline preload="none" poster={asset(cosone.poster)} width="1920" height="1080" aria-label="Cosone demo: AI-assisted acoustic simulation and auditorium design">
           <source src={asset(cosone.video)} type="video/mp4" />
