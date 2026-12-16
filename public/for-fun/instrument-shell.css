@@ -1,0 +1,5 @@
+.fun-return { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1180px; margin: 0 auto; padding: 18px max(4vw, 16px) 0; font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; color: inherit; }
+.fun-return a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding: 5px 0; opacity: .8; }
+.fun-return a:hover { opacity: 1; }
+.fun-return a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.fun-return > span { opacity: .55; }

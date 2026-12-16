@@ -22,7 +22,7 @@ const padding = 40;
 
 // DOM reconstruction, not an OS screenshot. Cache the actual document on
 // content/layout changes; scroll only crops and uploads a small local texture.
-export default function GlassNavigation({ page }: { page: 'home' | 'projects' }) {
+export default function GlassNavigation({ page }: { page: 'home' | 'projects' | 'fun' }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -204,7 +204,7 @@ export default function GlassNavigation({ page }: { page: 'home' | 'projects' })
     <nav className="navigation glass" ref={hostRef} aria-label="Main navigation">
       <canvas ref={canvasRef} className="navigation-optics" aria-hidden="true" data-html2canvas-ignore="true" />
       <a className="wordmark" href="#/" aria-label="Jialu Xu — Homepage">Jialu Xu</a>
-      <div className={`navigation-links ${page === 'projects' ? 'on-projects' : ''}`}>
+      <div className={`navigation-links ${page !== 'home' ? 'on-projects' : ''}`}>
         <span className="navigation-selection" aria-hidden="true" />
         <a href="#/" aria-current={page === 'home' ? 'page' : undefined}>Homepage</a>
         <a href="#/projects" aria-current={page === 'projects' ? 'page' : undefined}>Projects</a>

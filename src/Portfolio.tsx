@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import GlassNavigation from './GlassNavigation';
 import SimulationShowcase from './SimulationShowcase';
+import ForFun, { ForFunEntry } from './ForFun';
 import { audioClub, canis, cosone, education, ongoingResearch, profile, publications } from './content';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -91,10 +92,11 @@ function Projects() {
       </div>
       <a className="community-product media-glass" href={audioClub.website} target="_blank" rel="noopener noreferrer" aria-label="Visit the Audio Technology Club website"><img src={asset(audioClub.image)} alt="Audio Technology Club homepage with monochrome acoustic wave artwork" loading="lazy" /></a>
     </section>
+    <ForFunEntry />
   </div>;
 }
 export default function Portfolio() {
-  const getPage = () => window.location.hash.startsWith('#/projects') ? 'projects' as const : 'home' as const;
+  const getPage = () => window.location.hash.startsWith('#/for-fun') ? 'fun' as const : window.location.hash.startsWith('#/projects') ? 'projects' as const : 'home' as const;
   const [page, setPage] = useState(getPage);
   useEffect(() => {
     const onHash = () => {
@@ -105,12 +107,12 @@ export default function Portfolio() {
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
-  useEffect(() => { document.title = `Jialu Xu · ${page === 'home' ? 'Research' : 'Projects'}`; }, [page]);
+  useEffect(() => { document.title = `Jialu Xu · ${page === 'home' ? 'Research' : page === 'fun' ? 'For Fun' : 'Projects'}`; }, [page]);
   return <>
     <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
     <div className="ambient-light" aria-hidden="true" />
     <GlassNavigation page={page} />
-    <main id="main" key={page} className="page-enter" tabIndex={-1}>{page === 'home' ? <Homepage /> : <Projects />}</main>
+    <main id="main" key={page} className="page-enter" tabIndex={-1}>{page === 'home' ? <Homepage /> : page === 'fun' ? <ForFun /> : <Projects />}</main>
     <footer className="footer section-width"><span>© {new Date().getFullYear()} Jialu Xu</span><span>Waterloo, Canada</span></footer>
   </>;
 }
