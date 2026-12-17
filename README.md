@@ -4,8 +4,8 @@ Personal research and projects website. The public site contains the current
 About page, three selected publications, HornSuite, MicSuite, Cosone, The Pack, and the
 University of Waterloo Audio Technology Club.
 
-Projects includes a compact For Fun entry. Its gallery at `#/for-fun` opens twelve
-standalone browser audio experiments under `for-fun/`. Only the playable HTML
+Projects includes a compact For Fun entry. Its gallery at `#/for-fun` links to Blue Hour and twelve
+standalone browser audio experiments under `for-fun/`. Blue Hour is a standalone WebGL 2 jazz stage under `for-fun/blue-hour/`. Its score and sample credits are in the on-stage guide. Only the playable HTML
 pages are included from the supplied collection; working notes are excluded.
 The experiments use Web Audio and Canvas/WebGL, with Google Fonts and, for the
 3D views, a pinned Three.js module from jsDelivr. Audio starts only on interaction.
